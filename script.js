@@ -4,7 +4,11 @@ const mainContainer = document.getElementById("mainContainer");
 function toggleSideBar() {
   $("aside .left").animate({ width: "toggle" }, 400);
   $("aside .right button i").toggleClass("fa-xmark");
+  const open = !$("aside").hasClass("open");
   $("aside").toggleClass("open");
+  const btn = $("aside .right button");
+  btn.attr("aria-expanded", String(open));
+  btn.attr("aria-label", open ? "Close menu" : "Open menu");
 }
 
 function toggleSpinner() {
@@ -27,7 +31,7 @@ async function fetchData(searchType, searchValue) {
       case "name":
         if (!searchValue) return;
         const nameRes = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${searchValue}`);
-        if (!nameRes.ok) throw new Error("Couldn't fetch the meals :(");
+        if (!nameRes.ok) throw new Error("Couldn't load meals. Check your connection and try again.");
         const nameData = await nameRes.json();
         if (!nameData.meals) {
           display("clear");
@@ -38,7 +42,7 @@ async function fetchData(searchType, searchValue) {
       case "firstLetter":
         if (!searchValue || !/\w+/gi.test(searchValue)) return;
         const FLRes = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?f=${searchValue}`);
-        if (!FLRes.ok) throw new Error("Couldn't fetch the meals :(");
+        if (!FLRes.ok) throw new Error("Couldn't load meals. Check your connection and try again.");
         const FLData = await FLRes.json();
         if (!FLData.meals) {
           display("clear");
@@ -62,7 +66,7 @@ async function fetchData(searchType, searchValue) {
       case "area":
         if (!searchValue) return;
         const areaRes = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?a=${searchValue}`);
-        if (!areaRes.ok) throw new Error("Couldn't fetch the meals :(");
+        if (!areaRes.ok) throw new Error("Couldn't load meals. Check your connection and try again.");
         const areaData = await areaRes.json();
         display("meals", areaData.meals.slice(0, 20));
         break;
@@ -75,7 +79,7 @@ async function fetchData(searchType, searchValue) {
       case "category":
         if (!searchValue) return;
         const categoryRes = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${searchValue}`);
-        if (!categoryRes.ok) throw new Error("Couldn't fetch the meals :(");
+        if (!categoryRes.ok) throw new Error("Couldn't load meals. Check your connection and try again.");
         const categoryData = await categoryRes.json();
         display("meals", categoryData.meals.slice(0, 20));
         break;
@@ -88,13 +92,13 @@ async function fetchData(searchType, searchValue) {
       case "ingredient":
         if (!searchValue) return;
         const ingredientRes = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${searchValue}`);
-        if (!ingredientRes.ok) throw new Error("Couldn't fetch the meals :(");
+        if (!ingredientRes.ok) throw new Error("Couldn't load meals. Check your connection and try again.");
         const ingredientData = await ingredientRes.json();
         display("meals", ingredientData.meals.slice(0, 20));
         break;
       case null:
         const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=`);
-        if (!res.ok) throw new Error("Couldn't fetch the meals :(");
+        if (!res.ok) throw new Error("Couldn't load meals. Check your connection and try again.");
         const data = await res.json();
         display("meals", data.meals.slice(0, 20));
         break;
@@ -108,6 +112,15 @@ async function fetchData(searchType, searchValue) {
   }
 }
 fetchData(null, "");
+
+/* Keep a broken thumbnail from leaving an empty box in the grid. */
+document.addEventListener(
+  "error",
+  (e) => {
+    if (e.target && e.target.tagName === "IMG") e.target.classList.add("img-failed");
+  },
+  true
+);
 
 function display(type, data) {
   switch (type) {
@@ -150,7 +163,7 @@ function display(type, data) {
               <h4>${el.strCategory}</h4>
               <p>${
                 el.strCategoryDescription.length > 100
-                  ? `${el.strCategoryDescription.slice(0, 120)}...`
+                  ? `${el.strCategoryDescription.slice(0, 120)}…`
                   : el.strCategoryDescription
               }</p>
           </div>
@@ -185,7 +198,7 @@ function display(type, data) {
               <h3>${el.strIngredient}</h3>
               <p>${
                 el.strDescription?.length > 200
-                  ? `${el.strDescription.slice(0, 100)}...`
+                  ? `${el.strDescription.slice(0, 100)}…`
                   : el.strDescription || "No description"
               }</p>
             </div>
