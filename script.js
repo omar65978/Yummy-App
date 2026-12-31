@@ -24,6 +24,19 @@ $("aside .right button").on("click", () => {
   toggleSideBar();
 });
 
+/* TheMealDB's default listing ships junk rows (one is named "user" with no
+   thumbnail). A card with a broken image and no real name must not reach the
+   page: filter them out everywhere meals are rendered. */
+function realMeals(list) {
+  return (list || []).filter(
+    (el) =>
+      el &&
+      (el.strMeal || "").trim() &&
+      el.strMeal.trim().toLowerCase() !== "user" &&
+      (el.strMealThumb || "").trim()
+  );
+}
+
 async function fetchData(searchType, searchValue) {
   try {
     toggleSpinner();
@@ -100,7 +113,7 @@ async function fetchData(searchType, searchValue) {
         const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=`);
         if (!res.ok) throw new Error("Couldn't load meals. Check your connection and try again.");
         const data = await res.json();
-        display("meals", data.meals.slice(0, 20));
+        display("meals", realMeals(data.meals).slice(0, 20));
         break;
       default:
         throw new Error("Please provide something to search for.");
@@ -305,7 +318,7 @@ function display(type, data) {
       break;
     case "meals":
       let mealsContainer = "";
-      data.forEach((el) => {
+      realMeals(data).forEach((el) => {
         const box = `<div class="col">
           <a href="#" onclick="fetchData('id', ${el.idMeal})" >
             <img src="${el.strMealThumb}" alt="${el.strMeal}" class="w-100 rounded-3"/>
