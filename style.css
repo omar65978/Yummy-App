@@ -285,3 +285,140 @@ div:has(input[name="password"]:focus) .toggle-password {
 .is-valid {
   background-image: none !important;
 }
+
+/* ==========================================================================
+   Shared design system (same identity as the other projects)
+   Paper + ink + one loud tag yellow; Kufam for display, IBM Plex Sans for text.
+   ========================================================================== */
+:root {
+  --paper: #edefe8;
+  --surface: #fffefb;
+  --ink: #16211d;
+  --ink-soft: #4c5a54;
+  --rule: #dbdbd0;
+  --board: #0e3a2e;
+  --tag: #f2b705;
+  --r: 4px;
+  --main-yellow: #f2b705;
+  --main-dark: #16211d;
+}
+
+html { color-scheme: light; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: rgba(14, 58, 46, 0.1);
+}
+h1, h2, h3, h4, h5 { font-family: Kufam, "IBM Plex Sans", sans-serif; font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+a { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--board); outline-offset: 2px; border-radius: 2px; }
+aside :focus-visible { outline-color: var(--tag); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- sidebar ---------- */
+aside { background: var(--board); box-shadow: 2px 0 0 rgba(10, 40, 30, 0.08); }
+aside .right { background: var(--tag); color: #241c00; gap: 0.4rem; padding: 0.6rem 0.45rem; }
+aside .right button {
+  color: #241c00; cursor: pointer; border-radius: var(--r);
+  min-width: 44px; min-height: 44px; transition: background 0.15s ease;
+}
+aside .right button:hover { background: rgba(36, 28, 0, 0.12); }
+aside .left nav a {
+  color: #d9e6de; font-weight: 600; font-size: 15px; padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); touch-action: manipulation;
+}
+aside .left nav a:hover, aside .left nav a:focus-visible { color: var(--tag); }
+aside .left .copyrights { color: #a9c2b6; font-size: 12px; line-height: 1.7; }
+aside .left .copyrights ul a {
+  display: inline-grid; place-items: center; width: 36px; height: 36px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #e8f0eb;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+aside .left .copyrights ul a:hover { background: var(--tag); color: #241c00; }
+
+/* ---------- page ---------- */
+.container { padding-left: 80px; }
+@media (min-width: 992px) { .container { padding-left: 96px; } }
+
+/* ---------- cards ---------- */
+#mainContainer .col > a {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#mainContainer .col > a:hover,
+#mainContainer .col > a:focus-visible { filter: none; border-color: var(--board); box-shadow: 0 0 0 1px var(--board); }
+#mainContainer .col > a img { width: 100%; height: 190px; object-fit: cover; border-radius: 0; }
+/* the title used to live in a hover-only overlay, so touch users never saw it */
+#mainContainer .col > a h3 {
+  position: static; inset: auto; transform: none; background: none; color: var(--ink);
+  padding: 0.7rem 0.8rem; font-size: 15px; text-align: start !important; min-height: 3.2em;
+  display: flex; align-items: center; justify-content: flex-start !important;
+}
+#mainContainer .col > a:hover h3 { transform: none; }
+
+#mainContainer .col > a.category .text {
+  position: static; transform: none; color: var(--ink); text-align: start;
+  padding: 0.2rem 0.8rem 0.9rem; display: block;
+}
+#mainContainer .col > a.category:hover .text { transform: none; }
+#mainContainer .col > a.category:hover img { filter: none; transform: none; }
+#mainContainer .col > a.category .text h4 { font-size: 16px; margin: 0 0 0.25rem; }
+#mainContainer .col > a.category .text p { font-size: 13px; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+
+#mainContainer .col > a.area,
+#mainContainer .col > a.ingredient {
+  padding: 1.1rem; align-items: flex-start; justify-content: flex-start; gap: 0.4rem; min-height: 120px;
+}
+#mainContainer .col > a.area h3,
+#mainContainer .col > a.ingredient h3 {
+  position: static; transform: none; background: none; color: var(--ink);
+  padding: 0; min-height: 0; font-size: 15px;
+}
+#mainContainer .col > a.area i,
+#mainContainer .col > a.ingredient i { color: var(--board); }
+#mainContainer .col > a.ingredient .text { text-align: start; }
+#mainContainer .col > a.ingredient .text p { font-size: 12.5px; color: var(--ink-soft); margin: 0.35rem 0 0; line-height: 1.55; }
+
+/* ---------- forms ---------- */
+.form-control,
+.form-select {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--rule) !important;
+  border-radius: var(--r) !important;
+  font-size: 15px;
+  padding-block: 0.65rem;
+  touch-action: manipulation;
+}
+.form-control::placeholder { color: #6d7a73 !important; }
+.form-control:focus {
+  border-color: var(--board) !important;
+  box-shadow: 0 0 0 3px rgba(14, 58, 46, 0.16) !important;
+}
+.form-control.is-invalid { border-color: #a62b1f !important; }
+.invalid-feedback { color: #a62b1f; font-size: 12.5px; }
+.btn-primary {
+  background: var(--board); border-color: var(--board); border-radius: var(--r);
+  font-weight: 700; padding: 0.7rem 1.4rem;
+}
+.btn-primary:hover, .btn-primary:focus { background: #092a21; border-color: #092a21; }
+
+/* ---------- status ---------- */
+.spinner { background: var(--paper); }
+.spinner span { border-color: var(--board) var(--board) var(--board) transparent; }
+.text-danger { color: #a62b1f !important; }
+
+/* a thumbnail that fails to load should not leave a blank box with stray alt text */
+img.img-failed { object-fit: contain; background: #e3e5dc; color: transparent; }
